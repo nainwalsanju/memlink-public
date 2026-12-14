@@ -1,0 +1,6 @@
+ARG BASE=ubuntu:24.04
+FROM ${BASE}
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ffmpeg gcc git libc6-dev openssh-server python3 \
+    && rm -rf /var/lib/apt/lists/*

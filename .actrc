@@ -1,0 +1,13 @@
+# MemLink local Actions settings
+-P ubuntu-latest=ghcr.io/catthehacker/ubuntu:act-latest
+-P ubuntu-24.04=ghcr.io/catthehacker/ubuntu:act-24.04
+-P ubuntu-22.04=ghcr.io/catthehacker/ubuntu:act-22.04
+-P ubuntu-20.04=ghcr.io/catthehacker/ubuntu:act-20.04
+--container-architecture=linux/amd64
+--container-daemon-socket=npipe:////./pipe/docker_engine
+--rm
+--use-new-action-cache
+--secret-file=.secrets
+--var-file=.vars
+--env-file=.env.ci
+--container-options "--memory=4g --cpus=2"

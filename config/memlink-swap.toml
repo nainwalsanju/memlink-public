@@ -1,0 +1,45 @@
+# /etc/memlink/memlink-swap.toml
+# Production configuration for Dynamic RAM Safety Net (Tiered Panic-Proof Swap)
+
+[general]
+daemon_enabled = true
+watchdog_poll_interval_ms = 500
+
+[tier1_zram]
+# High-speed local compressed RAM swap
+enabled = true
+compression_algorithm = "zstd" # "zstd" yields ~2.8x compression ratio
+capacity_gb = 4
+priority = 100
+
+[tier2_network]
+# Remote Desktop RAM Pool via NVMe-oF (TCP)
+enabled = true
+protocol = "nvme-tcp" # "nvme-tcp" or "nbd"
+target_host = "desktop.memlink.local"
+target_port = 4420
+subsystem_nqn = "nqn.2026-11.local.memlink:swap"
+allocated_size_gb = 24
+priority = 50
+connect_timeout_ms = 2500
+
+[tier3_local]
+# Local NVMe SSD emergency fallback
+enabled = true
+fallback_swapfile = "/swapfile"
+priority = 10
+
+[safeguards]
+# Linux Pressure Stall Information (PSI) monitoring thresholds
+psi_interface = "/proc/pressure/memory"
+high_pressure_some_avg10_threshold = 15.0 # Activate Tier 2 if stall > 15%
+high_pressure_full_avg10_threshold = 5.0  # Emergency activate Tier 2
+low_pressure_some_avg10_threshold = 3.0   # Deactivation threshold
+hysteresis_stabilization_seconds = 60     # Must sustain low pressure before unmounting
+
+# Socket safety flags & memory reservation
+enable_so_memalloc = true # Sets SO_MEMALLOC to avoid TCP allocation deadlock
+reserve_min_free_kbytes = 262144 # 256MB emergency kernel headroom
+watermark_scale_factor = 200     # Wake kswapd at 2% memory remaining
+swappiness = 120
+vfs_cache_pressure = 50

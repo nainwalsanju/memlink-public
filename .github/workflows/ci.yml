@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-memlink-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  rust-checks:
+    name: Rust Workspace Checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Cargo Check
+        run: cargo check --locked --workspace --all-targets
+
+      - name: Cargo Format Check
+        run: cargo fmt --all -- --check
+
+      - name: Cargo Clippy
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+
+      - name: Cargo Test
+        run: cargo test --locked --workspace
+
+      - name: Cargo Build
+        run: cargo build --locked --workspace
+
+      - name: Build proof container
+        run: docker build -f scripts/Dockerfile.proof -t memlink-ssh-ci scripts
+
+      - name: Verify loopback and SSH workloads
+        run: |
+          docker run --rm --network none --cpus 2 --memory 512m \
+            --mount "type=bind,source=$PWD,target=/source,readonly" memlink-ssh-ci \
+            bash -ec '
+              bash /source/scripts/prove_loopback.sh /source/target/debug/memlink
+              bash /source/scripts/prove_native_ssh.sh /source/target/debug/memlink
+            '

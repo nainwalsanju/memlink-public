@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="474" viewBox="0 0 640 474" role="img" aria-labelledby="title description">
+  <title id="title">MemLink job time on two laptops</title>
+  <desc id="description">Median of five runs per job and route. The second laptop over SSH took longer on all four tests. The exact data and ranges are in the benchmark report.</desc>
+  <rect width="640" height="474" rx="18" fill="#132439"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="28" y="48" font-size="30" font-weight="600" fill="#F3F7FD">Time from launch to result</text>
+    <g font-size="21" fill="#E5ECF5">
+      <rect x="28" y="68" width="16" height="16" rx="3" fill="#9AB9FF"/>
+      <text x="52" y="83">Local Docker</text>
+      <rect x="220" y="68" width="16" height="16" rx="3" fill="#62E1C2"/>
+      <text x="244" y="83">Second laptop over SSH</text>
+    </g>
+  <g>
+    <text x="28" y="119" fill="#E5ECF5" font-size="22">Start an empty job</text>
+    <rect x="28" y="130" width="10.810" height="11" rx="3" fill="#9AB9FF"/>
+    <text x="610" y="142" text-anchor="end" fill="#E5ECF5" font-size="21">0.138 s</text>
+    <rect x="28" y="150" width="71.127" height="11" rx="3" fill="#62E1C2"/>
+    <text x="610" y="162" text-anchor="end" fill="#E5ECF5" font-size="21">0.908 s</text>
+  </g>
+  <g>
+    <text x="28" y="193" fill="#E5ECF5" font-size="22">Send 1 MiB and get it back</text>
+    <rect x="28" y="204" width="17.703" height="11" rx="3" fill="#9AB9FF"/>
+    <text x="610" y="216" text-anchor="end" fill="#E5ECF5" font-size="21">0.226 s</text>
+    <rect x="28" y="224" width="106.533" height="11" rx="3" fill="#62E1C2"/>
+    <text x="610" y="236" text-anchor="end" fill="#E5ECF5" font-size="21">1.360 s</text>
+  </g>
+  <g>
+    <text x="28" y="267" fill="#E5ECF5" font-size="22">Send 8 MiB and get it back</text>
+    <rect x="28" y="278" width="35.485" height="11" rx="3" fill="#9AB9FF"/>
+    <text x="610" y="290" text-anchor="end" fill="#E5ECF5" font-size="21">0.453 s</text>
+    <rect x="28" y="298" width="407.177" height="11" rx="3" fill="#62E1C2"/>
+    <text x="610" y="310" text-anchor="end" fill="#E5ECF5" font-size="21">5.198 s</text>
+  </g>
+  <g>
+    <text x="28" y="341" fill="#E5ECF5" font-size="22">CPU job using 128 MiB of memory</text>
+    <rect x="28" y="352" width="30.393" height="11" rx="3" fill="#9AB9FF"/>
+    <text x="610" y="364" text-anchor="end" fill="#E5ECF5" font-size="21">0.388 s</text>
+    <rect x="28" y="372" width="139.747" height="11" rx="3" fill="#62E1C2"/>
+    <text x="610" y="384" text-anchor="end" fill="#E5ECF5" font-size="21">1.784 s</text>
+  </g>
+    <path d="M28 418h470" stroke="#9FB0C5"/>
+    <g font-size="19" fill="#C1CFE1" text-anchor="middle">
+    <path stroke="#9FB0C5" d="M28.000 418v7"/><text x="28.000" y="451">0</text>
+    <path stroke="#9FB0C5" d="M106.333 418v7"/><text x="106.333" y="451">1</text>
+    <path stroke="#9FB0C5" d="M184.667 418v7"/><text x="184.667" y="451">2</text>
+    <path stroke="#9FB0C5" d="M263.000 418v7"/><text x="263.000" y="451">3</text>
+    <path stroke="#9FB0C5" d="M341.333 418v7"/><text x="341.333" y="451">4</text>
+    <path stroke="#9FB0C5" d="M419.667 418v7"/><text x="419.667" y="451">5</text>
+    <path stroke="#9FB0C5" d="M498.000 418v7"/><text x="498.000" y="451">6 s</text>
+    </g>
+  </g>
+</svg>

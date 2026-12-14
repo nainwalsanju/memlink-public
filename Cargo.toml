@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/memlink-protocol",
+    "crates/memlink-core",
+    "crates/memlink-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["MemLink Systems Team <eng@memlink.dev>"]
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+zerocopy = { version = "0.7.32", default-features = false, features = ["derive"] }
+bitflags = { version = "2.4", default-features = false }
+crc32fast = { version = "1.4", default-features = false }
+tokio = { version = "1.36", features = ["net", "io-util", "io-std", "fs", "rt", "macros", "time", "signal", "process"] }
+clap = { version = "4.5", features = ["derive", "env", "cargo", "string"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+overflow-checks = false
+debug = false
+strip = "symbols"

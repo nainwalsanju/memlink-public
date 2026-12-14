@@ -1,0 +1,12 @@
+[package]
+name = "memlink-core"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Core components of the MemLink workspace"
+
+[dependencies]
+memlink-protocol = { path = "../memlink-protocol" }
+thiserror = "1.0"
+tokio = { workspace = true }

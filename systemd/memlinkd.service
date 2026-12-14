@@ -1,0 +1,67 @@
+[Unit]
+Description=MemLink Distributed Workstation Mesh Host Daemon
+Documentation=man:memlinkd(8) https://github.com/memlink/memlink
+After=network.target network-online.target
+Wants=network-online.target
+PartOf=graphical-session.target
+
+[Service]
+Type=notify
+ExecStart=/usr/local/bin/memlinkd --config %h/.config/memlink/config.toml
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=2s
+TimeoutStopSec=10s
+
+# Process Execution & Identity
+UMask=0077
+
+# Privilege Separation & Sandboxing
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+SecureBits=noroot noroot-locked
+
+# Strict Filesystem Isolation
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/share/memlink %h/.cache/memlink /tmp/memlink-ramdisk /run/user/%U/memlink
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+
+# Memory & Process Space Protections
+MemoryDenyWriteExecute=true
+LockPersonality=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+RemoveIPC=true
+
+# Socket & Protocol Whitelisting
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+IPAddressAllow=10.42.0.0/24 192.168.0.0/16 127.0.0.1/32
+IPAddressDeny=any
+
+# System Call Hardening
+SystemCallFilter=@system-service @network-io
+SystemCallFilter=~@privileged @mount @reboot @swap @clock @raw-io
+SystemCallErrorNumber=EPERM
+
+# Resource Quotas & cgroups v2 Controls
+MemoryMax=48G
+MemoryHigh=44G
+MemorySwapMax=0
+TasksMax=8192
+CPUWeight=100
+IOWeight=100
+
+# Kernel OOM Killer Protection (-500 gives high priority without risking system bricking)
+OOMScoreAdjust=-500
+
+[Install]
+WantedBy=default.target

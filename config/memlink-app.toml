@@ -1,0 +1,51 @@
+# /etc/memlink/memlink-app.toml
+# Production configuration for Seamless Desktop GUI Streaming & Synchronization
+
+[display]
+# Wayland streaming engine on Linux, FreeRDP RAIL on Windows
+engine = "auto" # "auto", "waypipe", or "rail"
+compression = "lz4"
+hardware_acceleration = true
+vsync_control = true
+framerate_cap = 120
+
+[codecs]
+# Preferred hardware video codecs in order of priority
+preferred_video_codecs = ["av1", "hevc", "h264"]
+chroma_subsampling = "4:4:4" # 4:4:4 preserves crisp text rendering for IDEs
+bitrate_kbps = 40000
+
+[input]
+# Low-latency raw input passthrough
+relative_pointer = true
+high_resolution_scrolling = true
+keyboard_layout_sync = true
+cursor_theme_forwarding = true
+
+[clipboard]
+sync_enabled = true
+bidirectional = true
+sync_primary_selection = true
+max_transfer_size_mb = 50
+hash_deduplication = true # Blake3 hash checking prevents echo feedback loops
+
+[mutagen]
+# Real-time workspace filesystem synchronization
+enabled = true
+sync_mode = "two-way-resolved"
+conflict_resolution = "prefer-beta" # Laptop is authoritative
+scan_mode = "accelerated"
+max_entry_count = 2000000
+
+# Strict ignore patterns to avoid synching build caches over file sync
+ignore_paths = [
+    ".git/",
+    "target/",
+    "node_modules/",
+    ".cache/",
+    "build/",
+    "*.o",
+    "*.so",
+    "*.dylib",
+    "*.pyc"
+]

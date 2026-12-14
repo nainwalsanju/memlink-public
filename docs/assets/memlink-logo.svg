@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 128 128">
+  <title>MemLink</title>
+  <defs>
+    <linearGradient id="bridge" x1="43" y1="47" x2="85" y2="81" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9AB9FF"/>
+      <stop offset="1" stop-color="#62E1C2"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="27" fill="#132439"/>
+  <g fill="none" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M51 64H34a8 8 0 0 1-8-8V39a8 8 0 0 1 8-8h30a8 8 0 0 1 8 8v11" stroke="#9AB9FF"/>
+    <path d="M77 64h17a8 8 0 0 1 8 8v17a8 8 0 0 1-8 8H64a8 8 0 0 1-8-8V78" stroke="#62E1C2"/>
+    <path d="M43 47h5c5 0 9 2 12 6l11 22c3 4 7 6 12 6h2" stroke="url(#bridge)"/>
+  </g>
+</svg>

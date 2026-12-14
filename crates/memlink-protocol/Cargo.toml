@@ -1,0 +1,16 @@
+[package]
+name = "memlink-protocol"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Pure no_std zero-copy wire protocol and 64-byte frame definitions for MemLink"
+
+[dependencies]
+zerocopy = { workspace = true }
+bitflags = { workspace = true }
+crc32fast = { workspace = true }
+
+[features]
+default = ["std"]
+std = ["crc32fast/std"]

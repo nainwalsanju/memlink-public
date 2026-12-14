@@ -1,0 +1,54 @@
+# /etc/memlink/memlink-build.toml
+# Production configuration for Distributed Build & Compilation Accelerator
+
+[cluster]
+scheduler_host = "desktop.memlink.local"
+scheduler_port = 10600
+auth_token_file = "/etc/memlink/tokens/build.token"
+connection_timeout_ms = 3000
+
+[client]
+# Compiler interception shims
+intercept_cargo = true
+intercept_clang = true
+intercept_gcc = true
+intercept_cmake = true
+intercept_ninja = true
+
+# Fallback behavior when desktop node is unreachable or disconnected
+local_fallback = true
+log_build_metrics = true
+
+[speculative_hedging]
+# Hedged execution racing algorithm to avoid network latency on tiny files
+enabled = true
+baseline_rtt_ms = 2.5
+ewma_alpha = 0.2
+hedge_delay_multiplier = 3.0
+min_hedge_delay_ms = 40
+max_hedge_delay_ms = 300
+throttle_local_fallback_cpu_quota_percent = 70
+
+[remote_cache]
+type = "sccache_dist"
+ram_backed = true
+desktop_tmpfs_mount = "/mnt/memlink-tmpfs"
+cache_capacity_gb = 30
+compression_algorithm = "lz4" # "lz4" provides lowest latency (<0.5ms) on LAN
+compression_level = 1
+
+[cross_compilation]
+# Cross-compilation support (e.g., Apple Silicon Laptop -> Linux Desktop)
+auto_detect_target = true
+client_sysroot_path = "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
+remote_sysroot_destination = "/opt/memlink/sysroots/MacOSX.sdk"
+sync_sysroot_on_start = true
+
+[linking]
+# Remote execution of massive monolithic links (mold / lld)
+remote_link_threshold_files = 50
+preferred_linker = "mold" # "mold" > "ld64.lld" > "ld.lld"
+split_debug_info = true
+stream_stripped_binary_first = true
+binary_compression = "zstd"
+binary_compression_level = 1
